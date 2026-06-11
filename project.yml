@@ -1,0 +1,79 @@
+name: ShelfAware
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: 18.0
+    ENABLE_STRICT_CONCURRENCY_CHECKS: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  ShelfAware:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+
+    info:
+      path: ShelfAware/Info.plist
+      properties:
+        NSCameraUsageDescription: "ShelfAware uses your camera to photograph bookshelves."
+        NSPhotoLibraryUsageDescription: "ShelfAware can read a photo from your library to identify books."
+        NSPhotoLibraryAddUsageDescription: "ShelfAware can save shelf photos to your library."
+        UILaunchScreen:
+          UIColorName: "LaunchBackground"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+
+    sources:
+      - path: ShelfAware
+        excludes:
+          - "Info.plist"
+
+    resources:
+      - path: ShelfAware/Secrets.plist
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.ShelfAware
+        PRODUCT_NAME: ShelfAware
+        SWIFT_VERSION: 5.9
+        INFOPLIST_FILE: ShelfAware/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ENABLE_STRICT_CONCURRENCY_CHECKS: NO
+        OTHER_SWIFT_FLAGS: "-DDEBUG"
+        DEVELOPMENT_TEAM: ""
+      configs:
+        Debug:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          VALIDATE_PRODUCT: YES
+          STRIP_INSTALLED_PRODUCT: YES
+
+    dependencies:
+      - sdk: AVFoundation.framework
+      - sdk: PhotosUI.framework
+
+    scheme:
+      testTargets: []

@@ -1,0 +1,9 @@
+Secrets.plist
+*.xcuserstate
+.DS_Store
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+build/
+.build/
+Pods/
