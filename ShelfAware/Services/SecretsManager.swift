@@ -1,6 +1,8 @@
 import Foundation
 
-/// Reads API keys from Secrets.plist bundled with the app.
+/// Reads configuration from Secrets.plist bundled with the app.
+/// All third-party API keys live on the backend now — the app only needs the
+/// backend URL and the HMAC app secret used to sign requests.
 /// Secrets.plist is listed in .gitignore and must NOT be committed to source control.
 struct SecretsManager {
     static let shared = SecretsManager()
@@ -20,11 +22,11 @@ struct SecretsManager {
         dict = raw
     }
 
-    var anthropicAPIKey: String? {
-        dict["ANTHROPIC_API_KEY"]
+    var backendURL: String? {
+        dict["BACKEND_URL"]
     }
 
-    var googleBooksAPIKey: String? {
-        dict["GOOGLE_BOOKS_API_KEY"]
+    var appSecret: String? {
+        dict["APP_SECRET"]
     }
 }

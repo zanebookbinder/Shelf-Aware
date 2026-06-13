@@ -12,6 +12,11 @@ struct RootView: View {
                 .tabItem {
                     Label("History", systemImage: "clock")
                 }
+
+            SavedView()
+                .tabItem {
+                    Label("Bookmarked", systemImage: "bookmark.fill")
+                }
         }
         .tint(.shelfTeal)
     }

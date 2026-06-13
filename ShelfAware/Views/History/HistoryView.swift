@@ -37,7 +37,7 @@ struct HistoryView: View {
                 } label: {
                     HistoryRowView(shelf: shelf)
                 }
-                .listRowBackground(Color.white)
+                .listRowBackground(Color.shelfCard)
             }
             .onDelete(perform: deleteShelves)
         }

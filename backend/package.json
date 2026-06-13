@@ -1,0 +1,28 @@
+{
+  "name": "shelfaware-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShelfAware API proxy: Bedrock (Claude vision) scan + book metadata chain",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "diff": "cdk diff"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^20.14.0",
+    "aws-cdk": "^2.160.0",
+    "esbuild": "^0.24.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.670.0",
+    "@aws-sdk/client-dynamodb": "^3.670.0",
+    "@aws-sdk/client-ssm": "^3.670.0",
+    "@aws-sdk/lib-dynamodb": "^3.670.0",
+    "aws-cdk-lib": "^2.160.0",
+    "constructs": "^10.3.0"
+  }
+}

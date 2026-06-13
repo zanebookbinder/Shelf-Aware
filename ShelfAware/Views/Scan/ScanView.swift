@@ -7,6 +7,7 @@ struct ScanView: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var showCamera   = false
+    @State private var showAbout    = false
     @State private var photosItem: PhotosPickerItem?
     @State private var navigateToResults: Shelf?
 
@@ -15,25 +16,33 @@ struct ScanView: View {
             ZStack {
                 Color.shelfCream.ignoresSafeArea()
 
-                switch viewModel.state {
-                case .idle, .imageSelected:
-                    idleContent
-                case .analyzing, .enriching:
-                    AnalyzingView(state: viewModel.state)
-                        .transition(.opacity)
-                case .complete(let shelf):
-                    Color.shelfCream.ignoresSafeArea()
-                        .onAppear { navigateToResults = shelf }
-                case .failed(let error):
-                    errorContent(error)
+                // The logo is far taller than a nav bar, so it lives in the
+                // content (below the safe area) rather than in a toolbar item,
+                // where it would spill up under the Dynamic Island.
+                VStack(spacing: 0) {
+                    LogoView()
+                        .padding(.top, 12)
+
+                    ZStack {
+                        switch viewModel.state {
+                        case .idle, .imageSelected:
+                            idleContent
+                        case .analyzing, .enriching:
+                            AnalyzingView(state: viewModel.state)
+                                .transition(.opacity)
+                        case .complete(let shelf):
+                            Color.shelfCream
+                                .onAppear { navigateToResults = shelf }
+                        case .failed(let error):
+                            errorContent(error)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    LogoView()
-                }
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showAbout) {
+                AboutView()
             }
             .navigationDestination(item: $navigateToResults) { shelf in
                 ResultsView(shelf: shelf)
@@ -65,9 +74,18 @@ struct ScanView: View {
 
     // MARK: - Idle Content
 
+    private static let taglines = [
+        "When you've had enough with browsing, start finding.",
+        "Never leave a bookstore empty-handed again.",
+        "Find the best book on the shelf.",
+        "Snap. Scan. Discover.",
+    ]
+
+    @State private var tagline = Self.taglines.randomElement()!
+
     private var idleContent: some View {
         VStack(spacing: 24) {
-            Text("Photograph your bookshelf and\ndiscover what's on it.")
+            Text(tagline)
                 .font(.custom("Georgia", size: 16))
                 .foregroundColor(.shelfBrown.opacity(0.8))
                 .multilineTextAlignment(.center)
@@ -94,7 +112,16 @@ struct ScanView: View {
                 )
             }
             .buttonStyle(.plain)
+
+            Spacer()
+
+            Button("About this App") {
+                showAbout = true
+            }
+            .font(.footnote)
+            .foregroundColor(.shelfBrown.opacity(0.6))
         }
+        .frame(maxHeight: .infinity)
         .padding()
     }
 
@@ -165,7 +192,7 @@ private struct ScanOptionCard: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(.white)
+                .fill(Color.shelfCard)
                 .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 2)
         )
     }

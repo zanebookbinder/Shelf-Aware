@@ -1,6 +1,6 @@
 name: ShelfAware
 options:
-  bundleIdPrefix: com.yourname
+  bundleIdPrefix: com.zanebookbinder
   deploymentTarget:
     iOS: "18.0"
   xcodeVersion: "15.0"
@@ -27,6 +27,8 @@ targets:
     info:
       path: ShelfAware/Info.plist
       properties:
+        # Standard HTTPS + HMAC only (exempt encryption) → no compliance docs needed.
+        ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: "ShelfAware uses your camera to photograph bookshelves."
         NSPhotoLibraryUsageDescription: "ShelfAware can read a photo from your library to identify books."
         NSPhotoLibraryAddUsageDescription: "ShelfAware can save shelf photos to your library."
@@ -52,7 +54,7 @@ targets:
 
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.ShelfAware
+        PRODUCT_BUNDLE_IDENTIFIER: com.zanebookbinder.shelfaware
         PRODUCT_NAME: ShelfAware
         SWIFT_VERSION: 5.9
         INFOPLIST_FILE: ShelfAware/Info.plist
@@ -60,7 +62,8 @@ targets:
         SWIFT_STRICT_CONCURRENCY: minimal
         ENABLE_STRICT_CONCURRENCY_CHECKS: NO
         OTHER_SWIFT_FLAGS: "-DDEBUG"
-        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: XFNCN2MARQ  # Personal Team (verified via codesign TeamIdentifier of working build)
       configs:
         Debug:
           DEBUG_INFORMATION_FORMAT: dwarf-with-dsym

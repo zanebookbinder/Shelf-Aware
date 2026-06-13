@@ -1,13 +1,26 @@
 import SwiftUI
+import UIKit
 
 extension Color {
-    static let shelfCream  = Color(hex: "#F5F0E8")
-    static let shelfBrown  = Color(hex: "#5C3D2E")
-    static let shelfTeal   = Color(hex: "#2E7D7B")
-    static let shelfGold   = Color(hex: "#D4A843")
+    // Adaptive palette: warm light theme, warm near-black dark theme.
+    static let shelfCream  = Color(light: "#F5F0E8", dark: "#1B1813")
+    static let shelfBrown  = Color(light: "#5C3D2E", dark: "#D9C2B0")
+    static let shelfTeal   = Color(light: "#2E7D7B", dark: "#4FB3B0")
+    static let shelfGold   = Color(light: "#D4A843", dark: "#E2BC5E")
+    /// Card / row surface that sits on shelfCream.
+    static let shelfCard   = Color(light: "#FFFFFF", dark: "#272220")
+
+    // Logo spine colors render on both themes as-is.
     static let shelfSpine1 = Color(hex: "#C0392B")
     static let shelfSpine2 = Color(hex: "#2E7D7B")
     static let shelfSpine3 = Color(hex: "#D4A843")
+
+    /// Resolves to a different fixed color per interface style.
+    init(light: String, dark: String) {
+        self.init(uiColor: UIColor { traits in
+            UIColor(Color(hex: traits.userInterfaceStyle == .dark ? dark : light))
+        })
+    }
 
     init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)

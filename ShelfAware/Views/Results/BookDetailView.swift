@@ -4,6 +4,7 @@ struct BookDetailView: View {
     let book: Book
     let shelf: Shelf
 
+    @Environment(\.modelContext) private var modelContext
     @State private var showShelfImage = false
     @State private var summaryExpanded = false
 
@@ -17,10 +18,22 @@ struct BookDetailView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     // Title + Author
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(book.title)
-                            .font(.custom("Georgia", size: 24))
-                            .fontWeight(.bold)
-                            .foregroundColor(.shelfBrown)
+                        if book.title.isEmpty {
+                            Text("Unknown Title")
+                                .font(.custom("Georgia", size: 24))
+                                .fontWeight(.bold)
+                                .italic()
+                                .foregroundColor(.secondary)
+
+                            Label("ShelfAware couldn't read the title on this spine", systemImage: "questionmark.circle")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        } else {
+                            Text(book.title)
+                                .font(.custom("Georgia", size: 24))
+                                .fontWeight(.bold)
+                                .foregroundColor(.shelfBrown)
+                        }
 
                         if !book.author.isEmpty {
                             Text(book.author)
@@ -59,6 +72,21 @@ struct BookDetailView: View {
                         }
                     }
 
+                    // Locate on Shelf + external links — kept above the fold,
+                    // before Summary/Details.
+                    if book.location != nil {
+                        Button {
+                            showShelfImage = true
+                        } label: {
+                            Label("Locate on Shelf", systemImage: "mappin.and.ellipse")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.shelfBrown)
+                    }
+
+                    actionButtons
+
                     Divider()
 
                     // Summary
@@ -85,17 +113,23 @@ struct BookDetailView: View {
 
                     // Metadata grid
                     metadataSection
-
-                    Divider()
-
-                    // Action buttons
-                    actionButtons
                 }
                 .padding()
             }
         }
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    book.isSaved.toggle()
+                    try? modelContext.save()
+                } label: {
+                    Image(systemName: book.isSaved ? "bookmark.fill" : "bookmark")
+                        .foregroundColor(.shelfTeal)
+                }
+            }
+        }
         .background(Color.shelfCream.ignoresSafeArea())
         .sheet(isPresented: $showShelfImage) {
             NavigationStack {
@@ -121,21 +155,14 @@ struct BookDetailView: View {
             )
             .frame(height: 280)
 
-            if let urlString = book.coverImageURL, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(height: 240)
-                            .cornerRadius(8)
-                            .shadow(radius: 12)
-                            .padding(.bottom, 16)
-                    default:
-                        placeholderCover
-                    }
-                }
-            } else {
+            RemoteImage(urlString: book.coverImageURL) { img in
+                img.resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(height: 240)
+                    .cornerRadius(8)
+                    .shadow(radius: 12)
+                    .padding(.bottom, 16)
+            } placeholder: {
                 placeholderCover
             }
         }
@@ -173,27 +200,35 @@ struct BookDetailView: View {
 
     private var actionButtons: some View {
         VStack(spacing: 12) {
-            if let googleID = book.googleBooksID,
-               let url = URL(string: "https://books.google.com/books?id=\(googleID)") {
+            if let slug = book.hardcoverSlug,
+               let url = URL(string: "https://hardcover.app/books/\(slug)") {
                 Link(destination: url) {
-                    Label("Find on Google Books", systemImage: "safari")
+                    Label("View Book on Hardcover", systemImage: "book")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.shelfTeal)
             }
 
-            if book.location != nil {
-                Button {
-                    showShelfImage = true
-                } label: {
-                    Label("Locate on Shelf", systemImage: "mappin.and.ellipse")
+            if let amazonURL {
+                Link(destination: amazonURL) {
+                    Label("View Book on Amazon", systemImage: "cart")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
-                .tint(.shelfBrown)
+                .tint(.shelfTeal)
             }
         }
+    }
+
+    /// Amazon search results for this title + author; the user picks the
+    /// exact listing from there.
+    private var amazonURL: URL? {
+        guard !book.title.isEmpty else { return nil }
+        var components = URLComponents(string: "https://www.amazon.com/s")
+        let query = book.author.isEmpty ? book.title : "\(book.title) \(book.author)"
+        components?.queryItems = [URLQueryItem(name: "k", value: query)]
+        return components?.url
     }
 }
 

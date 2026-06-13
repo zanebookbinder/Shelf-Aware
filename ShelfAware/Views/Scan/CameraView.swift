@@ -35,11 +35,17 @@ final class CameraViewController: UIViewController {
     private var currentPosition: AVCaptureDevice.Position = .back
     private var isSessionRunning = false
 
+    // Zoom
+    private var currentDevice: AVCaptureDevice?
+    private var lastZoomFactor: CGFloat = 1.0
+    private let maxZoomCap: CGFloat = 5.0
+
     // UI
     private let shutterButton = UIButton(type: .custom)
     private let flipButton    = UIButton(type: .custom)
     private let closeButton   = UIButton(type: .custom)
     private let statusLabel   = UILabel()
+    private let zoomLabel      = UILabel()
 
     // MARK: Lifecycle
 
@@ -108,6 +114,8 @@ final class CameraViewController: UIViewController {
             guard captureSession.canAddInput(input), captureSession.canAddOutput(videoOutput) else { return }
             captureSession.addInput(input)
             captureSession.addOutput(videoOutput)
+            currentDevice = device
+            lastZoomFactor = 1.0   // a fresh device starts at 1×
         } catch {
             statusLabel.text = "Camera setup failed."
             statusLabel.isHidden = false
@@ -141,6 +149,27 @@ final class CameraViewController: UIViewController {
     // MARK: - UI Setup
 
     private func setupUI() {
+        // Pinch-to-zoom on the live preview.
+        let pinch = UIPinchGestureRecognizer(target: self, action: #selector(handlePinch(_:)))
+        view.addGestureRecognizer(pinch)
+
+        // Zoom factor indicator (hidden until the user zooms).
+        zoomLabel.textAlignment = .center
+        zoomLabel.textColor = .white
+        zoomLabel.font = .systemFont(ofSize: 14, weight: .semibold)
+        zoomLabel.backgroundColor = UIColor.black.withAlphaComponent(0.45)
+        zoomLabel.layer.cornerRadius = 14
+        zoomLabel.layer.masksToBounds = true
+        zoomLabel.alpha = 0
+        view.addSubview(zoomLabel)
+        zoomLabel.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            zoomLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            zoomLabel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -110),
+            zoomLabel.widthAnchor.constraint(equalToConstant: 56),
+            zoomLabel.heightAnchor.constraint(equalToConstant: 28)
+        ])
+
         // Status label (hidden unless error)
         statusLabel.textAlignment = .center
         statusLabel.numberOfLines = 0
@@ -219,6 +248,44 @@ final class CameraViewController: UIViewController {
     @objc private func flipCamera() {
         currentPosition = currentPosition == .back ? .front : .back
         setupCamera(position: currentPosition)
+    }
+
+    @objc private func handlePinch(_ gesture: UIPinchGestureRecognizer) {
+        guard let device = currentDevice else { return }
+        let maxZoom = min(device.maxAvailableVideoZoomFactor, maxZoomCap)
+
+        switch gesture.state {
+        case .changed:
+            let factor = max(1.0, min(lastZoomFactor * gesture.scale, maxZoom))
+            apply(zoomFactor: factor, to: device)
+            showZoomIndicator(factor)
+        case .ended, .cancelled:
+            lastZoomFactor = device.videoZoomFactor
+            hideZoomIndicator()
+        default:
+            break
+        }
+    }
+
+    private func apply(zoomFactor: CGFloat, to device: AVCaptureDevice) {
+        do {
+            try device.lockForConfiguration()
+            device.videoZoomFactor = zoomFactor
+            device.unlockForConfiguration()
+        } catch {
+            // Zoom is best-effort; ignore a transient lock failure.
+        }
+    }
+
+    private func showZoomIndicator(_ factor: CGFloat) {
+        zoomLabel.text = String(format: "%.1f×", factor)
+        zoomLabel.alpha = 1
+    }
+
+    private func hideZoomIndicator() {
+        UIView.animate(withDuration: 0.3, delay: 0.8, options: []) {
+            self.zoomLabel.alpha = 0
+        }
     }
 
     @objc private func dismiss_() {

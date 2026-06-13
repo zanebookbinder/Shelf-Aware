@@ -15,13 +15,28 @@ class Book {
     var pageCount: Int?
     var publishedDate: String?
     var googleBooksID: String?
+    var hardcoverSlug: String?
+    var moods: [String] = []
+    var seriesName: String?
+    var claudePickRank: Int?   // Claude's recommendation rank (1 = top pick)
     // BookLocation is Codable; stored as a transformable attribute via SwiftData
     var locationXMin: Double?
     var locationYMin: Double?
     var locationXMax: Double?
     var locationYMax: Double?
+    var spineColor: String?
+    var textColor: String?
     var shelfID: UUID
+    @Relationship(inverse: \Shelf.books) var shelf: Shelf?
     var createdAt: Date
+    var isSaved: Bool = false
+    // When metadata backfill last re-queried the book APIs for this book's
+    // missing fields. Throttles retries for books no source has data for.
+    var backfillAttemptedAt: Date?
+    // Google Books hands out thumbnail URLs that serve a fake "image not
+    // available" JPEG for coverless volumes. True once this book's stored
+    // cover has been checked (and replaced if fake).
+    var coverVerified: Bool = false
 
     /// Convenience accessor that reconstructs a BookLocation from stored components.
     var location: BookLocation? {
@@ -53,9 +68,17 @@ class Book {
         pageCount: Int? = nil,
         publishedDate: String? = nil,
         googleBooksID: String? = nil,
+        hardcoverSlug: String? = nil,
+        moods: [String] = [],
+        seriesName: String? = nil,
+        claudePickRank: Int? = nil,
         location: BookLocation? = nil,
+        spineColor: String? = nil,
+        textColor: String? = nil,
         shelfID: UUID,
-        createdAt: Date = Date()
+        createdAt: Date = Date(),
+        isSaved: Bool = false,
+        coverVerified: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -69,8 +92,16 @@ class Book {
         self.pageCount = pageCount
         self.publishedDate = publishedDate
         self.googleBooksID = googleBooksID
+        self.hardcoverSlug = hardcoverSlug
+        self.moods = moods
+        self.seriesName = seriesName
+        self.claudePickRank = claudePickRank
+        self.spineColor = spineColor
+        self.textColor = textColor
         self.shelfID = shelfID
         self.createdAt = createdAt
+        self.isSaved = isSaved
+        self.coverVerified = coverVerified
 
         // Flatten BookLocation into scalar fields
         self.locationXMin = location?.xMin

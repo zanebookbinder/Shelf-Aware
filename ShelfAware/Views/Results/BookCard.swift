@@ -4,6 +4,7 @@ struct BookCard: View {
     let book: Book
     let shelf: Shelf
 
+    @Environment(\.modelContext) private var modelContext
     @State private var showShareSheet = false
 
     var body: some View {
@@ -13,10 +14,16 @@ struct BookCard: View {
 
             // Text content
             VStack(alignment: .leading, spacing: 6) {
-                Text(book.title)
-                    .font(.headline)
-                    .foregroundColor(.shelfBrown)
-                    .lineLimit(2)
+                if book.title.isEmpty {
+                    Label("Couldn't read title", systemImage: "questionmark.circle")
+                        .font(.headline.italic())
+                        .foregroundColor(.secondary)
+                } else {
+                    Text(book.title)
+                        .font(.headline)
+                        .foregroundColor(.shelfBrown)
+                        .lineLimit(2)
+                }
 
                 if !book.author.isEmpty {
                     Text(book.author)
@@ -46,11 +53,22 @@ struct BookCard: View {
             }
 
             Spacer()
+
+            // Save / unsave bookmark
+            Button {
+                book.isSaved.toggle()
+                try? modelContext.save()
+            } label: {
+                Image(systemName: book.isSaved ? "bookmark.fill" : "bookmark")
+                    .font(.title3)
+                    .foregroundColor(.shelfTeal)
+            }
+            .buttonStyle(.borderless)
         }
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(.white)
+                .fill(Color.shelfCard)
                 .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
         )
         .contextMenu {
@@ -61,20 +79,11 @@ struct BookCard: View {
     }
 
     private var coverThumbnail: some View {
-        Group {
-            if let urlString = book.coverImageURL, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable()
-                            .aspectRatio(contentMode: .fill)
-                    default:
-                        placeholderThumb
-                    }
-                }
-            } else {
-                placeholderThumb
-            }
+        RemoteImage(urlString: book.coverImageURL) { img in
+            img.resizable()
+                .aspectRatio(contentMode: .fill)
+        } placeholder: {
+            placeholderThumb
         }
         .frame(width: 60, height: 90)
         .clipped()
