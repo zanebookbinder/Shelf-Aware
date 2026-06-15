@@ -34,7 +34,7 @@ export class ShelfAwareBackendStack extends cdk.Stack {
 
     const fn = new NodejsFunction(this, "Api", {
       entry: path.join(__dirname, "../src/handler.ts"),
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_22_X,
       memorySize: 512,
       // The Claude vision call can take 10–30s on large shelves.
       timeout: cdk.Duration.seconds(90),
