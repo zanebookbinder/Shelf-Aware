@@ -20,8 +20,12 @@ struct ScanView: View {
                 // content (below the safe area) rather than in a toolbar item,
                 // where it would spill up under the Dynamic Island.
                 VStack(spacing: 0) {
-                    LogoView()
-                        .padding(.top, 12)
+                    Image("AppLogo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .padding(.top, 20)
 
                     ZStack {
                         switch viewModel.state {

@@ -27,6 +27,7 @@
 		816ADABE79371EB17D676F83 /* SecretsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CDB7206FD2C245CF1C4B2D8 /* SecretsManager.swift */; };
 		8F493263EFC46BCECA2C6112 /* ClaudeLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44AF0C211F0262B7D8C66D45 /* ClaudeLogo.swift */; };
 		A26B508AEF623548EF7B40C6 /* SpineLocatorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6270C5158F923A9F670A4FD /* SpineLocatorService.swift */; };
+		ABC5CD5F9F62FA8EA72F00AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 28034073811406BA045417F5 /* Assets.xcassets */; };
 		B46404555B7EB28A5DCA771B /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2743C008BDC8A12201CAE5BA /* AVFoundation.framework */; };
 		B8B35F6B8F590505AA9A9080 /* ClaudeVisionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A75AB49C602CA27CCEA390D4 /* ClaudeVisionService.swift */; };
 		C864DB132F99FD5EB9DC91EC /* ScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBD1DD8C5B9FD1BFC61557E /* ScanView.swift */; };
@@ -50,6 +51,7 @@
 		2237E60359A38C6BA7978E90 /* BackendClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendClient.swift; sourceTree = "<group>"; };
 		2743C008BDC8A12201CAE5BA /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		27FCBAE068ADF3E6D6B3620F /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		28034073811406BA045417F5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2C996E475C15318508F14863 /* BookLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookLocation.swift; sourceTree = "<group>"; };
 		36F5AC95AAFDD6A113F8A332 /* ShelfViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfViewModel.swift; sourceTree = "<group>"; };
 		44AF0C211F0262B7D8C66D45 /* ClaudeLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeLogo.swift; sourceTree = "<group>"; };
@@ -128,6 +130,7 @@
 		7481FF0411E50A731449146A /* ShelfAware */ = {
 			isa = PBXGroup;
 			children = (
+				28034073811406BA045417F5 /* Assets.xcassets */,
 				13EA7353B52974E2EDC7DC28 /* PrivacyInfo.xcprivacy */,
 				BF257AEBCA904DD456748029 /* Secrets.plist */,
 				BF45914F20CC024BC1678534 /* ShelfAwareApp.swift */,
@@ -292,6 +295,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ABC5CD5F9F62FA8EA72F00AF /* Assets.xcassets in Resources */,
 				6E90258C217A8BC5499CB0F8 /* PrivacyInfo.xcprivacy in Resources */,
 				79E3556A2D199A6526C2BA70 /* Secrets.plist in Resources */,
 			);
@@ -346,6 +350,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = XFNCN2MARQ;
 				ENABLE_STRICT_CONCURRENCY_CHECKS = NO;
@@ -355,6 +360,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				OTHER_SWIFT_FLAGS = "-DDEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.zanebookbinder.shelfaware;
 				PRODUCT_NAME = ShelfAware;
@@ -373,6 +379,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = XFNCN2MARQ;
 				ENABLE_STRICT_CONCURRENCY_CHECKS = NO;
 				INFOPLIST_FILE = ShelfAware/Info.plist;
@@ -381,7 +388,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_SWIFT_FLAGS = "-DDEBUG";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zanebookbinder.shelfaware;
 				PRODUCT_NAME = ShelfAware;
 				SDKROOT = iphoneos;

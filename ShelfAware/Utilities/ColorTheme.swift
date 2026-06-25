@@ -2,18 +2,17 @@ import SwiftUI
 import UIKit
 
 extension Color {
-    // Adaptive palette: warm light theme, warm near-black dark theme.
-    static let shelfCream  = Color(light: "#F5F0E8", dark: "#1B1813")
-    static let shelfBrown  = Color(light: "#5C3D2E", dark: "#D9C2B0")
-    static let shelfTeal   = Color(light: "#2E7D7B", dark: "#4FB3B0")
-    static let shelfGold   = Color(light: "#D4A843", dark: "#E2BC5E")
+    static let shelfCream  = Color(light: "#F0FAF8", dark: "#0C3D3B")
+    static let shelfBrown  = Color(light: "#0C4A47", dark: "#A8D8D5")
+    static let shelfTeal   = Color(light: "#1A8B88", dark: "#3EC9C5")
+    static let shelfGold   = Color(light: "#3DD68C", dark: "#3DD68C")
     /// Card / row surface that sits on shelfCream.
-    static let shelfCard   = Color(light: "#FFFFFF", dark: "#272220")
+    static let shelfCard   = Color(light: "#FFFFFF", dark: "#0F4E4B")
 
-    // Logo spine colors render on both themes as-is.
-    static let shelfSpine1 = Color(hex: "#C0392B")
-    static let shelfSpine2 = Color(hex: "#2E7D7B")
-    static let shelfSpine3 = Color(hex: "#D4A843")
+    // Logo spine colors matching the icon's teal book spines.
+    static let shelfSpine1 = Color(hex: "#176E6C")
+    static let shelfSpine2 = Color(hex: "#1FA8A5")
+    static let shelfSpine3 = Color(hex: "#0C4A47")
 
     /// Resolves to a different fixed color per interface style.
     init(light: String, dark: String) {

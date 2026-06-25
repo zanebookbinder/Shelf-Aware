@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("colorScheme") private var colorSchemePreference: String = "system"
 
     private let privacyURL = URL(string: "https://www.termsfeed.com/live/1d206fe3-12b1-48ad-8e19-780353d715e2")
     private let githubURL  = URL(string: "https://github.com/zanebookbinder/Shelf-Aware")
@@ -69,6 +70,20 @@ struct AboutView: View {
                             .fill(Color.shelfCard)
                     )
 
+                    // Appearance
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Appearance")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .padding(.horizontal, 4)
+                        Picker("Appearance", selection: $colorSchemePreference) {
+                            Text("System").tag("system")
+                            Text("Light").tag("light")
+                            Text("Dark").tag("dark")
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
                     Text("Version \(appVersion)")
                         .font(.caption)
                         .foregroundColor(.secondary)
@@ -85,6 +100,7 @@ struct AboutView: View {
                 }
             }
         }
+        .onChange(of: colorSchemePreference) { _, new in applyColorScheme(new) }
     }
 
     private func featureRow(_ icon: String, _ text: String) -> some View {

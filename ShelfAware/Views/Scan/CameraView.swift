@@ -184,19 +184,7 @@ final class CameraViewController: UIViewController {
             statusLabel.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.8)
         ])
 
-        // Bottom toolbar background
-        let toolbar = UIView()
-        toolbar.backgroundColor = UIColor.black.withAlphaComponent(0.6)
-        view.addSubview(toolbar)
-        toolbar.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            toolbar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            toolbar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            toolbar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            toolbar.heightAnchor.constraint(equalToConstant: 120)
-        ])
-
-        // Shutter button
+        // Shutter button (added first so toolbar can anchor to it)
         shutterButton.backgroundColor = .white
         shutterButton.layer.cornerRadius = 35
         shutterButton.layer.borderWidth = 4
@@ -209,6 +197,18 @@ final class CameraViewController: UIViewController {
             shutterButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20),
             shutterButton.widthAnchor.constraint(equalToConstant: 70),
             shutterButton.heightAnchor.constraint(equalToConstant: 70)
+        ])
+
+        // Bottom toolbar background — top pinned 20pt above the shutter button so it always covers it
+        let toolbar = UIView()
+        toolbar.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+        view.insertSubview(toolbar, belowSubview: shutterButton)
+        toolbar.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            toolbar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            toolbar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            toolbar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            toolbar.topAnchor.constraint(equalTo: shutterButton.topAnchor, constant: -20)
         ])
 
         // Flip camera button
